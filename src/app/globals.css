@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* `dark:` follows Trueread's own theme switch (data-theme on <html>), not the browser setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: oklch(0.985 0.003 85);
+  --surface: oklch(1 0 0);
+  --tint: oklch(0.955 0.012 80);
+  --line: oklch(0.89 0.01 80);
+  --ink: oklch(0.2 0.006 80);
+  --ink-soft: oklch(0.45 0.01 80);
+  /* sodium: Trueread's reading colour */
+  --accent: #e3832e;
+  --on-accent: #0d0d0e;
+  --mercury: #2a6290;
+  --overlay: oklch(0.2 0.006 80 / 0.45);
+}
+
+/* Dark: warm greys and near-black. The page is the darkest layer and cards sit a step above it. */
+html[data-theme="dark"] {
+  --bg: oklch(0.15 0.002 80);
+  --surface: oklch(0.2 0.003 80);
+  --tint: oklch(0.255 0.004 80);
+  --line: oklch(0.32 0.005 80);
+  --ink: oklch(0.965 0.004 90);
+  --ink-soft: oklch(0.74 0.008 90);
+  --mercury: #8fb3cf;
+  --overlay: oklch(0 0 0 / 0.62);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-mercury: var(--mercury);
+  --color-overlay: var(--overlay);
+  --color-night: oklch(0.13 0.002 80);
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* the dashboard on a phone: soft page, floating cards */
+@media (max-width: 1023px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  html:not([data-theme="dark"]):has(.app-shell) {
+    --bg: oklch(0.962 0.004 90);
+  }
+  .app-shell :is(button, a):active {
+    opacity: 0.6;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.bar { transform-origin: bottom; animation: bar-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes sidebar-swap {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.sidebar-swap { animation: sidebar-swap 0.18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .bar, .sidebar-swap { animation: none; }
+}
+
+/* the dark bands of the website keep their look in both themes */
+.band-night {
+  --bg: oklch(0.13 0.002 80);
+  --surface: oklch(0.18 0.003 80);
+  --tint: oklch(0.24 0.004 80);
+  --line: oklch(0.3 0.005 80);
+  --ink: oklch(0.965 0.004 90);
+  --ink-soft: oklch(0.74 0.008 90);
+  --mercury: #8fb3cf;
+  background: var(--bg);
+  color: var(--ink);
+}
