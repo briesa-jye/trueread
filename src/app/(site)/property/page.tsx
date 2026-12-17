@@ -3,6 +3,7 @@ import { Btn, Container, Faq, Heading, PageHero, Pill, Steps } from "@/component
 import { Icon } from "@/components/Icons";
 import { PriceGuideCard } from "@/components/visuals";
 import { LISTINGS } from "@/lib/data";
+import { PLANS } from "@/lib/homes";
 import { CHROME_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,19 +11,13 @@ export const metadata: Metadata = {
   description: "A free Chrome extension that shows the price guide behind “Contact Agent” and “Auction” listings on domain.com.au, realestate.com.au and allhomes.com.au, and where it came from.",
 };
 
-const PLANS = [
-  { name: "Free", who: "For buyers", price: "$0", note: "50 price guide checks a month. Prices on search results don’t count.", features: ["Price guide on every listing", "Suburb median comparison", "Shortlist and alerts"] },
-  { name: "Trueread Pro", who: "For buyers", price: "$9.99", per: "a month", note: "Unlimited price guide checks. Cancel any time.", features: ["Everything in Free", "Unlimited checks", "Price change history"], hot: true },
-  { name: "Agent", who: "For agents", price: "$0", note: "Your own listings, the way buyers see them.", features: ["See your listing as buyers do", "Check your guide against the suburb"] },
-  { name: "Agent Pro", who: "For agents", price: "$29.90", per: "a month", note: "Guide check, the price for the filter, CSV and unlimited alerts.", features: ["Everything in Agent", "CSV export", "Unlimited alerts"] },
-];
 
 export default function Property() {
   return (
     <>
       <PageHero eyebrow="Trueread Property Intelligence" title={<>See the price guide behind “Contact&nbsp;Agent”.</>} lead="Trueread shows the figure the agent entered on Domain, next to what the ad says, and where every figure came from. Free for 50 price guide checks a month.">
         <Btn href={CHROME_URL}>Add to Chrome, free</Btn>
-        <Btn href="/app/property" variant="ghost">Try it in the dashboard</Btn>
+        <Btn href="/app/search" variant="ghost">Try it in the dashboard</Btn>
         <p className="w-full text-sm text-ink-soft">For Chrome on a computer. Works on domain.com.au, realestate.com.au and allhomes.com.au.</p>
       </PageHero>
 

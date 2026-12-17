@@ -29,9 +29,9 @@ export function SettingsTabs() {
       {tab === "plan" && (
         <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
           <Card title="Your plan" action={<Pill tone="accent">Current</Pill>}>
-            <p className="font-display text-3xl font-extrabold">Free</p>
-            <p className="mt-2 text-sm text-ink-soft">50 price guide checks a month. You’ve used 14.</p>
-            <div className="mt-4 h-2 rounded-full bg-tint"><div className="h-2 w-[28%] rounded-full bg-accent" /></div>
+            <p className="font-display text-3xl font-extrabold">Agent Pro Plus</p>
+            <p className="mt-2 text-sm text-ink-soft">Unlimited checks, Find buyers, seller leads and the presentation PDF.</p>
+            
           </Card>
           <Card title="Trueread Pro">
             <p className="font-display text-3xl font-extrabold">$9.99 <span className="text-base font-semibold text-ink-soft">a month</span></p>

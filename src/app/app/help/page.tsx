@@ -12,10 +12,10 @@ export default function Page() {
       <PageHead title="Help" lead="Start here, then read the guides." />
       <div className="mb-8 grid gap-3 sm:grid-cols-2">
         {[
-          ["Price guides", "Pick a listing to see the figure the agent entered, the ad and the suburb median.", "/app/property"],
-          ["Forecast", "Choose a day to see sales by hour against a usual day, and the roster suggestion.", "/app/weather"],
-          ["Readings", "Each reading says where it came from and what it can’t tell you.", "/app/custom"],
-          ["The shelf", "Filter Australian law by title or state, or paste the link into an AI.", "/app/law"],
+          ["Search", "Find any home by address, suburb, kind, bedrooms and price, then open it to see how its guide moved.", "/app/search"],
+          ["Guide changes", "See the biggest rises and drops in a suburb over 7, 30 or 90 days.", "/app/changes"],
+          ["Lists", "Keep homes together and add them from any home’s panel.", "/app/lists"],
+          ["Buyer marketplace", "Find buyers whose search your home suits, and contact them.", "/app/marketplace"],
         ].map(([t, b, h]) => (
           <Link key={t} href={h} className="rounded-2xl border border-line bg-bg p-5 transition-colors hover:bg-tint">
             <p className="font-display text-lg font-extrabold">{t}</p>

@@ -58,3 +58,50 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
     </div>
   );
 }
+
+export function Field({ label, hint, children, className = "" }: { label: string; hint?: string; children: ReactNode; className?: string }) {
+  return (
+    <label className={`block ${className}`}>
+      <span className="mb-1.5 block text-xs font-semibold text-ink-soft">{label}</span>
+      {children}
+      {hint && <span className="mt-1.5 block text-xs text-ink-soft">{hint}</span>}
+    </label>
+  );
+}
+
+export function Select({ value, onChange, options, label }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; label: string }) {
+  return (
+    <span className="relative block">
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={`${input} cursor-pointer appearance-none pr-10`}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>{o.label}</option>
+        ))}
+      </select>
+      <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </span>
+  );
+}
+
+/** A row of pill choices, like 7 / 30 / 90 days. */
+export function Choice<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} className={`flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${value === o.value ? "border-accent bg-accent/20" : "border-line bg-bg text-ink-soft hover:bg-tint hover:text-ink"}`}>
+          <span className={`h-2 w-2 rounded-full ${value === o.value ? "bg-accent" : "border border-ink-soft"}`} />
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-dashed border-line px-6 py-12 text-center">
+      <p className="font-display text-lg font-extrabold">{title}</p>
+      {children && <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">{children}</p>}
+      {action && <div className="mt-5 flex justify-center">{action}</div>}
+    </div>
+  );
+}

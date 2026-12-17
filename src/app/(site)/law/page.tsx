@@ -13,7 +13,7 @@ export default function Law() {
   return (
     <>
       <PageHero eyebrow="Trueread Law Intelligence · Free" title="Australian law, on one shelf." lead="The Acts, regulations and rules of the Commonwealth and all eight states and territories, read from the nine official registers and split into sections. Connect Claude or ChatGPT and it reads only the section it needs, then cites it with its register and date.">
-        <Btn href="/app/law">Open the shelf</Btn>
+        <Btn href="#shelf">Open the shelf</Btn>
         <Btn href="/guides/connect-claude-to-australian-law" variant="ghost">Connect an AI</Btn>
       </PageHero>
       <section className="py-20">
@@ -37,7 +37,7 @@ export default function Law() {
           </div>
         </Container>
       </section>
-      <section className="border-t border-line py-20">
+      <section id="shelf" className="border-t border-line py-20">
         <Container>
           <Heading eyebrow="The shelf" title="Filter by title." />
           <div className="mt-8"><LawShelf /></div>

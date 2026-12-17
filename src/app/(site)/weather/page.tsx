@@ -15,7 +15,7 @@ export default function Weather() {
     <>
       <PageHero eyebrow="Trueread Weather · Launching soon" title="Know tomorrow’s trade before you write the roster." lead="For cafés, pubs, bars and ice-cream shops whose trade moves with the weather. Trueread forecasts each trading hour’s sales for the next 14 days, then says who to add to the roster or take off.">
         <Btn href="/custom#enquire">Become a founding venue</Btn>
-        <Btn href="/app/weather" variant="ghost">Open the app preview</Btn>
+        <Btn href="/guides/weather-and-hospitality-sales" variant="ghost">Read how it works</Btn>
         <p className="w-full text-sm text-ink-soft">$34 a week per venue. Founding venues get 90 days free. In private testing now.</p>
       </PageHero>
 
