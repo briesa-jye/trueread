@@ -43,7 +43,7 @@ export function PublicView() {
         <span className="text-sm font-bold">{p.brand.agency}</span>
         <button type="button" onClick={() => window.print()} className="ml-auto rounded-lg border border-black/15 px-3 py-1.5 text-xs font-semibold hover:bg-black/5">Save as PDF</button>
       </div>
-      <ProposalDoc p={view} actions={{
+      <ProposalDoc live p={view} actions={{
         onAccept: (name) => {
           const at = new Date().toISOString();
           setLocal({ status: "accepted", acceptedBy: name, acceptedAt: at });

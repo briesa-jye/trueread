@@ -274,7 +274,7 @@ export function Editor({ id }: { id: string }) {
 
         <main className="min-w-0 flex-1 overflow-auto bg-[#eceef2]" onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}>
           <div className={`mx-auto my-0 transition-[max-width] duration-300 ${device === "mobile" ? "my-6 max-w-[390px] overflow-hidden rounded-[2rem] border-[10px] border-[#1d2330] shadow-2xl" : "max-w-[1180px] shadow-sm"}`}>
-            <ProposalDoc p={p} api={api} />
+            <ProposalDoc live p={p} api={api} />
           </div>
         </main>
 

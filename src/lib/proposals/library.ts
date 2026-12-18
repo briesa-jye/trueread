@@ -1,4 +1,5 @@
-import type { ArtKind, Block, Comp, Proposal, Property, Section, Settings } from "./types";
+import type { ArtKind, Block, Brand, Comp, Proposal, Property, Section, Settings } from "./types";
+import { PALETTES } from "./theme";
 
 export const uid = () => Math.random().toString(36).slice(2, 9);
 
@@ -24,7 +25,7 @@ function rng(seed: string) {
   return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 }
 const STREETS = ["Saville Road", "Exmouth Road", "Werowi Street", "Kundle Street", "Laver Road", "Essex Street", "Alcoomie Crescent", "Sanderson Road", "Marlin Street", "Banksia Avenue", "Orchard Way", "Coral Parade"];
-const ARTS: ArtKind[] = ["house", "street", "pool", "interior"];
+const ARTS: ArtKind[] = ["house", "pool", "street", "house"];
 const num = (s: string) => Number(String(s).replace(/[^\d.]/g, "")) || 0;
 const aud = (n: number) => `$${Math.round(n / 5000) * 5000}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -79,12 +80,12 @@ const S = (name: string, layout: Section["layout"], bg: Section["bg"], pad: Sect
 export function makeSection(key: SectionKey, prop: Property): Section {
   switch (key) {
     case "cover":
-      return S("Cover", "stack", "image", "lg", [H("[Agency_name]", "xl", "center"), T("R E A L   E S T A T E", "center", "lg")], "interior");
+      return S("Cover", "stack", "image", "lg", [H("[Agency_name]", "xl", "center"), T("R E A L   E S T A T E", "center", "lg")], "house");
     case "title":
       return S("Title and date", "stack", "white", "md", [H("[Property_address]", "lg", "center", true), { id: uid(), type: "spacer", h: 16 }, H("[Date]", "md", "center")]);
     case "letter":
       return S("Letter from the agent", "split", "white", "lg", [
-        { id: uid(), type: "image", art: "agent", ratio: "portrait", round: true },
+        { id: uid(), type: "image", art: "agent", ratio: "portrait" },
         H("Dear [Client_name],", "md"),
         T("We appreciate your invitation to evaluate your property and offer guidance on the selling process. We understand the significance of this responsibility and approach it with utmost care.\n\nOur primary goal is to ensure that selling your property is a seamless and stress-free experience. We want you to have complete confidence in our ability to listen to your needs, fulfil our promises, and achieve the best possible outcome for your property.\n\nOur focus lies in providing you with expert advice on the most effective approach for selling your property. We strive to make the entire process transparent, keeping you well-informed every step of the way."),
         { id: uid(), type: "agent" },
@@ -157,14 +158,14 @@ export function makeSection(key: SectionKey, prop: Property): Section {
 /* ---------- templates ---------- */
 export type Template = { id: string; name: string; category: string; blurb: string; keys: SectionKey[]; accent: string };
 export const TEMPLATES: Template[] = [
-  { id: "sales-appraisal", name: "Sales appraisal", category: "Sales", blurb: "The full vendor proposal: your property, the market, your strategy and your fees.", keys: ["cover", "title", "letter", "property", "sold", "available", "schools", "development", "methods", "campaign", "fees", "accept", "footer"], accent: "#2f6fed" },
-  { id: "vendor-proposal", name: "Vendor proposal", category: "Sales", blurb: "A tighter pitch led by your track record.", keys: ["cover", "letter", "stats", "sold", "methods", "campaign", "testimonial", "accept"], accent: "#0f766e" },
-  { id: "cma", name: "Comparative market analysis", category: "Sales", blurb: "Property details and the sales that support your price.", keys: ["title", "property", "sold", "available", "footer"], accent: "#7c3aed" },
-  { id: "marketing-strategy", name: "Marketing strategy", category: "Sales", blurb: "How the campaign will run, week by week.", keys: ["cover", "methods", "campaign", "fees", "accept"], accent: "#c2410c" },
-  { id: "prospecting", name: "Prospecting letter", category: "Prospecting", blurb: "A short, personal introduction to a new neighbourhood.", keys: ["cover", "letter", "stats", "sold", "testimonial"], accent: "#be123c" },
-  { id: "just-listed", name: "Just listed brochure", category: "Brochures", blurb: "A one-page digital brochure for a new listing.", keys: ["listed", "property", "footer"], accent: "#1d4ed8" },
-  { id: "open-home", name: "Open home brochure", category: "Brochures", blurb: "Inspection times, features and your contact details.", keys: ["listed", "schools", "footer"], accent: "#0369a1" },
-  { id: "rental", name: "Rental appraisal", category: "Rentals", blurb: "A rent estimate with management fees laid out clearly.", keys: ["cover", "title", "letter", "property", "rent", "accept"], accent: "#15803d" },
+  { id: "sales-appraisal", name: "Sales appraisal", category: "Sales", blurb: "The full vendor proposal: your property, the market, your strategy and your fees.", keys: ["cover", "title", "letter", "property", "sold", "available", "schools", "development", "methods", "campaign", "fees", "accept", "footer"], accent: "#1f4d3a" },
+  { id: "vendor-proposal", name: "Vendor proposal", category: "Sales", blurb: "A tighter pitch led by your track record.", keys: ["cover", "letter", "stats", "sold", "methods", "campaign", "testimonial", "accept"], accent: "#1e3a5f" },
+  { id: "cma", name: "Comparative market analysis", category: "Sales", blurb: "Property details and the sales that support your price.", keys: ["title", "property", "sold", "available", "footer"], accent: "#334155" },
+  { id: "marketing-strategy", name: "Marketing strategy", category: "Sales", blurb: "How the campaign will run, week by week.", keys: ["cover", "methods", "campaign", "fees", "accept"], accent: "#6b1d2a" },
+  { id: "prospecting", name: "Prospecting letter", category: "Prospecting", blurb: "A short, personal introduction to a new neighbourhood.", keys: ["cover", "letter", "stats", "sold", "testimonial"], accent: "#8a6a3b" },
+  { id: "just-listed", name: "Just listed brochure", category: "Brochures", blurb: "A one-page digital brochure for a new listing.", keys: ["listed", "property", "footer"], accent: "#1f4d3a" },
+  { id: "open-home", name: "Open home brochure", category: "Brochures", blurb: "Inspection times, features and your contact details.", keys: ["listed", "schools", "footer"], accent: "#1e3a5f" },
+  { id: "rental", name: "Rental appraisal", category: "Rentals", blurb: "A rent estimate with management fees laid out clearly.", keys: ["cover", "title", "letter", "property", "rent", "accept"], accent: "#44403c" },
 ];
 
 export const SAMPLE_PROPERTY: Property = {
@@ -185,16 +186,21 @@ export function makeProposal(opts: { template?: Template; title?: string; proper
     client: opts.client ?? { name: "", email: "" },
     property: prop,
     agent: { name: s.name, title: s.title, phone: s.phone, email: s.email },
-    brand: { agency: s.agency, accent: opts.template?.accent && s.accent === DEFAULT_SETTINGS.accent ? opts.template.accent : s.accent, font: s.font },
+    brand: brandFor(s, opts.template?.accent),
     sections: keys.map((k) => makeSection(k, prop)),
     activity: [{ id: uid(), kind: "edit", at: now, text: "Proposal created" }],
     templateId: opts.template?.id,
   };
 }
 
+function brandFor(s: Settings, templateAccent?: string): Brand {
+  const accent = templateAccent && s.accent === DEFAULT_SETTINGS.accent ? templateAccent : s.accent;
+  const pal = PALETTES.find((x) => x.accent === accent);
+  return { agency: s.agency, accent, font: s.font, dark: pal?.dark ?? s.dark, tint: pal?.tint ?? s.tint, radius: s.radius ?? 6 };
+}
 export const DEFAULT_SETTINGS: Settings = {
   name: "Jordan Reyes", title: "Principal · Licensed Agent", phone: "0400 000 000", email: "jordan@example.com.au",
-  agency: "Northside Real Estate", company: "Northside Real Estate Pty Ltd", accent: "#2f6fed", font: "sans",
+  agency: "Northside Real Estate", company: "Northside Real Estate Pty Ltd", accent: "#1f4d3a", dark: "#0f1f19", tint: "#f4f1ea", font: "sans",
 };
 
 export type BlockType = Block["type"];

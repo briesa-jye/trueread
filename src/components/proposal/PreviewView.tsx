@@ -21,7 +21,7 @@ export function PreviewView({ id }: { id: string }) {
         <span className="mx-auto hidden text-sm text-white/70 sm:block">Preview · this is what your client sees</span>
         <button type="button" onClick={() => window.print()} className="ml-auto rounded-lg bg-white px-4 py-2 text-sm font-bold text-black sm:ml-0">Save as PDF</button>
       </div>
-      <div className="mx-auto max-w-[1180px] bg-white shadow-sm print:max-w-none print:shadow-none"><ProposalDoc p={p} /></div>
+      <div className="mx-auto max-w-[1180px] bg-white shadow-sm print:max-w-none print:shadow-none"><ProposalDoc live p={p} /></div>
     </div>
   );
 }

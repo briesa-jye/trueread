@@ -1,94 +1,43 @@
 "use client";
 
-import { useId } from "react";
+import { createContext, useContext } from "react";
 import type { ArtKind } from "@/lib/proposals/types";
+import { photoUrl } from "@/lib/proposals/photos";
 
-const PAL: Record<string, string[]> = {
-  house: ["#9ec5e8", "#e9f2fa", "#c9b8a3", "#7a5c48", "#5f8f4e"],
-  street: ["#f2c6a0", "#fbe9d8", "#b9a99a", "#5d4a40", "#6b8f5a"],
-  pool: ["#7fd0e6", "#e7f8fc", "#e3d6c3", "#8b6b52", "#4f9a63"],
-  interior: ["#8d8277", "#cfc6bb", "#d9cdbd", "#4a3f36", "#b08c5e"],
-  aerial: ["#7fb7d9", "#cfe6f2", "#c6d7a8", "#8a9a6a", "#4d7a53"],
-  agent: ["#cfd5dc", "#eef0f3", "#2c3440", "#e3b89a", "#ffffff"],
-};
-
-/** A stylised photo stand-in, drawn in SVG. Replace it with a real photo from the editor. */
-export function Photo({ art, src, className = "", initials }: { art: ArtKind; src?: string; className?: string; initials?: string }) {
-  const id = useId().replace(/:/g, "");
-  if (src) return <div className={`bg-cover bg-center ${className}`} style={{ backgroundImage: `url(${src})` }} role="img" aria-label="Photo" />;
-  const [a, b, c, d, e] = PAL[art];
-  return (
-    <div className={`overflow-hidden ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
-        <defs>
-          <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>
-        </defs>
-        {art === "agent" ? (
-          <>
-            <rect width="400" height="300" fill={`url(#s${id})`} />
-            <path d="M60 300c10-70 60-100 140-100s130 30 140 100z" fill={c} />
-            <path d="M170 200l30 50 30-50z" fill="#fff" />
-            <circle cx="200" cy="125" r="50" fill={d} />
-            <path d="M150 115c5-45 95-45 100 0-20-22-80-22-100 0z" fill="#3b2f2a" />
-            {initials && <text x="200" y="285" textAnchor="middle" fontSize="0" fill="#fff">{initials}</text>}
-          </>
-        ) : art === "interior" ? (
-          <>
-            <rect width="400" height="300" fill={a} />
-            <rect y="210" width="400" height="90" fill={d} opacity=".55" />
-            <rect x="250" y="40" width="110" height="130" rx="4" fill={b} /><path d="M305 40v130M250 105h110" stroke={a} strokeWidth="4" />
-            <rect x="40" y="170" width="200" height="60" rx="14" fill={c} /><rect x="30" y="150" width="40" height="80" rx="12" fill={c} />
-            <rect x="60" y="150" width="150" height="30" rx="10" fill={b} opacity=".7" />
-            <rect x="290" y="190" width="60" height="40" rx="5" fill={e} />
-            <circle cx="95" cy="80" r="26" fill={e} opacity=".55" />
-          </>
-        ) : art === "aerial" ? (
-          <>
-            <rect width="400" height="300" fill={a} />
-            <path d="M0 210c80-30 160 10 260-20s100-30 140-10v120H0z" fill={c} />
-            <path d="M0 250c120-30 200 5 400-25v75H0z" fill={e} opacity=".7" />
-            {[[70, 190], [120, 200], [180, 185], [240, 195], [300, 175], [345, 190]].map(([x, y], i) => <g key={i}><rect x={x} y={y} width="30" height="20" fill={d} opacity=".8" /><path d={`M${x - 3} ${y}l18-12 18 12z`} fill="#b5584a" opacity=".85" /></g>)}
-            <path d="M0 150c60 10 140-20 400 10v-50H0z" fill={b} opacity=".6" />
-          </>
-        ) : (
-          <>
-            <rect width="400" height="300" fill={`url(#s${id})`} />
-            <circle cx="330" cy="60" r="26" fill="#fff" opacity=".7" />
-            <rect y="225" width="400" height="75" fill={e} />
-            {art === "pool" && <rect x="215" y="245" width="150" height="40" rx="10" fill="#6ed0ea" stroke="#fff" strokeWidth="4" />}
-            <rect x="60" y="120" width="190" height="115" fill={c} />
-            <path d="M45 125L155 55l110 70z" fill={d} />
-            <rect x="140" y="170" width="34" height="65" fill={d} opacity=".85" />
-            <rect x="80" y="150" width="40" height="34" fill={b} /><rect x="195" y="150" width="40" height="34" fill={b} />
-            <path d="M0 232h400" stroke="#0001" strokeWidth="2" />
-            {art === "street" && <><circle cx="320" cy="170" r="42" fill={e} opacity=".95" /><rect x="316" y="195" width="8" height="40" fill={d} /></>}
-            <rect x="285" y="215" width="70" height="18" rx="9" fill={e} opacity=".6" />
-          </>
-        )}
-      </svg>
-    </div>
-  );
+/** A photograph. Uses your own `src` when set, otherwise a stock photo of the chosen kind. `seed` keeps each picture stable. */
+export function Photo({ art, src, className = "", seed = "", w }: { art: ArtKind; src?: string; className?: string; seed?: string; w?: number }) {
+  const url = src ?? photoUrl(art, seed, w ?? (art === "agent" ? 700 : 1200));
+  return <div className={`bg-[#e5e2dc] bg-cover bg-center ${className}`} style={{ backgroundImage: `url(${url})` }} role="img" aria-label="Photo" />;
 }
 
-/** A stylised map of the property's area. */
-export function MapArt({ label, suburb, className = "" }: { label: string; suburb: string; className?: string }) {
+/** "view" shows real maps to the client; "edit" shows them without catching clicks. Off in thumbnails. */
+export const LiveMap = createContext<false | "view" | "edit">(false);
+
+/** The map of the property's area: a quiet illustration, replaced by a real map where it is allowed to load. */
+export function MapArt({ label, suburb, query, className = "" }: { label: string; suburb: string; query: string; className?: string }) {
+  const live = useContext(LiveMap);
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-[#eef3ea] ${className}`} role="img" aria-label={`Map of ${suburb || "the area"}`}>
+    <div className={`relative overflow-hidden rounded-[var(--pr)] bg-[#e9ece6] ${className}`} role="img" aria-label={`Map of ${suburb || "the area"}`}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
-        <rect width="400" height="300" fill="#eef1e8" />
-        <path d="M0 0h400v70c-60 40-120-10-180 20S60 120 0 90z" fill="#9fd6ea" />
-        <path d="M-10 230c80-40 140 10 210-20s130-30 210-10" fill="none" stroke="#fff" strokeWidth="14" />
-        <path d="M60 300c20-90 70-100 110-150S260 60 300 0" fill="none" stroke="#fff" strokeWidth="10" />
-        <path d="M0 150h400M130 70v230M270 100v200" stroke="#fff" strokeWidth="6" />
-        <path d="M0 150h400M130 70v230M270 100v200" stroke="#d9ddd0" strokeWidth="1" strokeDasharray="4 6" />
-        <rect x="150" y="170" width="95" height="60" rx="8" fill="#cfe3c3" />
-        <circle cx="330" cy="230" r="26" fill="#cfe3c3" />
-        <g transform="translate(200 138)"><path d="M0 40C-24 14-24-14 0-22c24 8 24 36 0 62z" transform="translate(0 -18)" fill="#e0402f" /><circle cy="-30" r="8" fill="#fff" /></g>
-        <text x="200" y="110" textAnchor="middle" fontSize="15" fontWeight="700" fill="#3e4a3a">{suburb}</text>
-        <text x="68" y="250" fontSize="10" fill="#6b7a66" transform="rotate(-70 68 250)">Main Rd</text>
-        <text x="300" y="145" fontSize="10" fill="#6b7a66">Station St</text>
+        <rect width="400" height="300" fill="#e9ece6" />
+        <path d="M0 0h400v62c-60 34-120-8-180 16S60 108 0 80z" fill="#b9d3df" />
+        <path d="M-10 232c80-40 140 10 210-20s130-30 210-10" fill="none" stroke="#fafaf7" strokeWidth="12" />
+        <path d="M60 300c20-90 70-100 110-150S260 60 300 0" fill="none" stroke="#fafaf7" strokeWidth="9" />
+        <path d="M0 150h400M130 70v230M270 100v200" stroke="#fafaf7" strokeWidth="5" />
+        <rect x="150" y="170" width="95" height="60" rx="3" fill="#d3dec6" /><rect x="296" y="205" width="56" height="48" rx="3" fill="#d3dec6" />
+        <g transform="translate(200 120)"><circle r="16" fill="#1d2330" opacity=".15" /><circle r="8" fill="#1d2330" /><circle r="3" fill="#fff" /></g>
+        <text x="200" y="98" textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="1.5" fill="#4b5563">{suburb.toUpperCase()}</text>
       </svg>
-      <span className="absolute bottom-2 left-3 text-[10px] text-black/45">{label} · illustrative map</span>
+      {live && (
+        <iframe
+          title={`Map of ${suburb}`}
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className={`absolute inset-0 h-full w-full border-0 ${live === "edit" ? "pointer-events-none" : ""}`}
+        />
+      )}
+      {!live && <span className="absolute bottom-2 left-3 text-[10px] text-black/45">{label}</span>}
     </div>
   );
 }

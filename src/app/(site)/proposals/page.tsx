@@ -3,6 +3,7 @@ import { Btn, Container, Heading, PageHero, Steps } from "@/components/ui";
 import { Icon, type IconName } from "@/components/Icons";
 import { TemplateThumb } from "@/components/proposal/Thumb";
 import { TEMPLATES } from "@/lib/proposals/library";
+import { photoUrl } from "@/lib/proposals/photos";
 
 export const metadata: Metadata = {
   title: "Proposals · Digital proposals for real estate agents",
@@ -26,6 +27,20 @@ export default function Proposals() {
         <Btn href="/app/templates" variant="ghost">Browse templates</Btn>
         <p className="w-full text-sm text-ink-soft">No sign-up in the demo. Everything stays on your device.</p>
       </PageHero>
+
+      <section className="relative isolate overflow-hidden py-16 sm:py-24">
+        <div className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: `url(${photoUrl("house", "showcase", 2000)})` }} />
+        <div className="absolute inset-0 -z-10 bg-[#0c1a14]/75" />
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-white/15 shadow-2xl"><TemplateThumb t={TEMPLATES[0]} sections={4} ratio={0.78} /></div>
+            <div className="hidden min-w-0 lg:block">
+              <div className="overflow-hidden rounded-xl border border-white/15 shadow-2xl"><TemplateThumb t={TEMPLATES[2]} sections={2} ratio={1.1} /></div>
+              <p className="mt-6 font-display text-2xl font-extrabold leading-tight text-white">Real photography. Your brand. Your words.</p>
+            </div>
+          </div>
+        </Container>
+      </section>
 
       <section className="py-20">
         <Container>

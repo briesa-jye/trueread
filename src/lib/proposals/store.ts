@@ -49,7 +49,7 @@ const seeded = () => (SEEDED ??= seed());
 
 /* ---------- hooks ---------- */
 export function useProposals() {
-  const [list, setList] = useStored<Proposal[]>("proposals-v1", seeded());
+  const [list, setList] = useStored<Proposal[]>("proposals-v2", seeded());
   const update = useCallback((id: string, fn: (p: Proposal) => Proposal) => setList((l) => l.map((p) => (p.id === id ? { ...fn(p), updatedAt: new Date().toISOString() } : p))), [setList]);
   const add = useCallback((p: Proposal) => setList((l) => [p, ...l]), [setList]);
   const remove = useCallback((id: string) => setList((l) => l.filter((p) => p.id !== id)), [setList]);
@@ -103,7 +103,7 @@ export function useProposal(id: string) {
   return { p, edit, undo, redo, canUndo: depth.u > 0, canRedo: depth.r > 0 };
 }
 
-export const useSettings = () => useStored<Settings>("settings-v1", DEFAULT_SETTINGS);
+export const useSettings = () => useStored<Settings>("settings-v2", DEFAULT_SETTINGS);
 export const useInventory = () => useStored<InventoryItem[]>("inventory-v1", SEED_INVENTORY);
 export const useTeam = () => useStored<Member[]>("team-v1", [
   { id: "m1", name: DEFAULT_SETTINGS.name, email: DEFAULT_SETTINGS.email, role: "Admin" },

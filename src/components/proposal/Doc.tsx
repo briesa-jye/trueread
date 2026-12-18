@@ -5,7 +5,7 @@ import { Icon } from "../Icons";
 import { MERGE_FIELDS, makeBlock, mergeValues, uid, type BlockType as PaletteType } from "@/lib/proposals/library";
 import type { Block, Fmt, Proposal, Section, Style } from "@/lib/proposals/types";
 import { WIDTH, docVars, isDark, sectionLook } from "@/lib/proposals/theme";
-import { MapArt, Photo, fileToDataUrl } from "./Art";
+import { LiveMap, MapArt, Photo, fileToDataUrl } from "./Art";
 
 /* ---------- the editing API the editor passes down. Absent when the document is only being read. ---------- */
 export type DocApi = {
@@ -209,7 +209,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             {b.src && <Tool label="Remove photo" onClick={() => patch({ src: undefined } as Partial<Block>)}><Icon name="close" className="h-4 w-4" /></Tool>}
           </>
         }>
-          <Photo art={b.art} src={b.src} className={`w-full ${RATIO[b.ratio]} ${b.ratio === "portrait" ? "max-w-[17rem] @3xl:max-w-none" : ""} ${b.round ? "rounded-[28px]" : "rounded-[var(--pr)]"}`} />
+          <Photo art={b.art} src={b.src} seed={b.art === "agent" ? p.agent.name : b.id} className={`w-full ${RATIO[b.ratio]} ${b.ratio === "portrait" ? "max-w-[17rem] @3xl:max-w-none" : ""} ${b.round ? "rounded-[28px]" : "rounded-[var(--pr)]"}`} />
           {editable && <input ref={fileRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) patch({ src: await fileToDataUrl(f) } as Partial<Block>); e.target.value = ""; }} />}
         </BlockShell>
       );
@@ -228,7 +228,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       );
     }
     case "map":
-      return <BlockShell b={b} ctx={ctx}><MapArt label={b.label} suburb={p.property.suburb} className="aspect-[4/3] w-full" /></BlockShell>;
+      return <BlockShell b={b} ctx={ctx}><MapArt label={b.label} suburb={p.property.suburb} query={[p.property.address, p.property.suburb, p.property.state, p.property.postcode, "Australia"].filter(Boolean).join(", ")} className="aspect-[4/3] w-full" /></BlockShell>;
     case "price":
       return (
         <BlockShell b={b} ctx={ctx}>
@@ -249,7 +249,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
               const set = (x: Partial<typeof c>) => patch({ items: b.items.map((i) => (i.id === c.id ? { ...i, ...x } : i)) } as Partial<Block>);
               return (
                 <div key={c.id} className="group/c relative">
-                  <Photo art={c.art} className="aspect-[4/3] w-full rounded-[var(--pr)]" />
+                  <Photo art={c.art} seed={c.id} className="aspect-[4/3] w-full rounded-[var(--pr)]" />
                   <Edit editable={editable} p={p} single value={c.address.toUpperCase()} onCommit={(s) => set({ address: s })} className="mt-3 text-lg font-semibold leading-tight tracking-wide" />
                   <p className="text-sm text-black/70">{c.suburb}</p>
                   <p className="text-sm text-black/70">{c.beds} bedrooms, {c.baths} bathrooms, {c.cars} carparks</p>
@@ -321,7 +321,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       return (
         <BlockShell b={b} ctx={ctx}>
           <div className="mt-2 flex items-center gap-4">
-            <Photo art="agent" className="h-16 w-16 shrink-0 rounded-full" />
+            <Photo art="agent" seed={p.agent.name} w={300} className="h-16 w-16 shrink-0 rounded-full" />
             <div className="leading-snug">
               <p className="text-lg font-extrabold" style={{ color: accent }}>{p.agent.name}</p>
               <p className="text-sm text-black/70">{p.agent.title}</p>
@@ -401,7 +401,7 @@ function GalleryItem({ it, ratio, editable, onSrc, onRemove }: { it: { id: strin
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div className="group/g relative">
-      <Photo art={it.art} src={it.src} className={`w-full ${ratio} rounded-[var(--pr)]`} />
+      <Photo art={it.art} src={it.src} seed={it.id} className={`w-full ${ratio} rounded-[var(--pr)]`} />
       {editable && (
         <>
           <div data-no-print className="absolute inset-0 hidden items-center justify-center gap-2 rounded-[var(--pr)] bg-black/40 group-hover/g:flex">
@@ -524,7 +524,7 @@ function SectionView({ s, i, ctx0, count }: { s: Section; i: number; ctx0: Omit<
     >
       {img && (
         <>
-          <Photo art={s.art ?? "interior"} src={s.src} className="absolute inset-0 -z-20 h-full w-full" />
+          <Photo art={s.art ?? "interior"} src={s.src} seed={s.id} w={1800} className="absolute inset-0 -z-20 h-full w-full" />
           <div className="absolute inset-0 -z-10" style={{ background: `rgba(0,0,0,${(s.overlay ?? 45) / 100})` }} />
         </>
       )}
@@ -564,16 +564,17 @@ function SectionView({ s, i, ctx0, count }: { s: Section; i: number; ctx0: Omit<
 }
 
 /** The proposal itself. Read-only unless an editing API is passed. It always looks like paper, in either theme. */
-export function ProposalDoc({ p, api, actions, className = "" }: { p: Proposal; api?: DocApi; actions?: DocActions; className?: string }) {
+export function ProposalDoc({ p, api, actions, className = "", live = false }: { p: Proposal; api?: DocApi; actions?: DocActions; className?: string; live?: boolean }) {
   const b = p.brand;
   const hb = b.headerBg === "dark" ? "var(--pd)" : b.headerBg === "accent" ? b.accent : "#fff";
   const hl = b.headerBg === "dark" || (b.headerBg === "accent" && isDark(b.accent));
   return (
+    <LiveMap.Provider value={live ? (api ? "edit" : "view") : false}>
     <article data-doc className={`@container bg-white text-[#111] [&_*]:[font-family:inherit] ${className}`} style={docVars(b)}>
       {b.header && (
         <div className={`border-b border-black/10 ${hl ? "text-white" : "text-[#111]"}`} style={{ background: hb }}>
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4 @2xl:px-10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}{b.logo ? <img src={b.logo} alt={b.agency} className="h-9 w-auto max-w-[12rem] object-contain" /> : <span className="doc-head text-lg font-extrabold tracking-tight">{b.agency}</span>}
+            {b.logo ? <img src={b.logo} alt={b.agency} className="h-9 w-auto max-w-[12rem] object-contain" /> : <span className="doc-head text-lg font-extrabold tracking-tight">{b.agency}</span>}
             <span className="text-xs opacity-70 @2xl:text-sm">{p.agent.name} · {p.agent.phone}</span>
           </div>
         </div>
@@ -587,6 +588,7 @@ export function ProposalDoc({ p, api, actions, className = "" }: { p: Proposal; 
         p.sections.map((s, i) => <SectionView key={s.id} s={s} i={i} count={p.sections.length} ctx0={{ p, api, actions }} />)
       )}
     </article>
+    </LiveMap.Provider>
   );
 }
 

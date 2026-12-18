@@ -4,9 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { makeProposal, DEFAULT_SETTINGS, type Template } from "@/lib/proposals/library";
 import type { Proposal } from "@/lib/proposals/types";
 import { ProposalDoc } from "./Doc";
+import { ClientOnly } from "../ClientOnly";
 
 /** A live miniature of a proposal: the real document, scaled down. */
-export function DocThumb({ proposal, sections = 2, ratio = 0.72 }: { proposal: Proposal; sections?: number; ratio?: number }) {
+export function DocThumb(props: { proposal: Proposal; sections?: number; ratio?: number }) {
+  return <ClientOnly fallback={<div className="w-full bg-[#e5e2dc]" style={{ aspectRatio: `1 / ${props.ratio ?? 0.72}` }} />}><DocThumbInner {...props} /></ClientOnly>;
+}
+
+function DocThumbInner({ proposal, sections = 2, ratio = 0.72 }: { proposal: Proposal; sections?: number; ratio?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.25);
   useEffect(() => {
@@ -25,7 +30,11 @@ export function DocThumb({ proposal, sections = 2, ratio = 0.72 }: { proposal: P
   );
 }
 
-export function TemplateThumb({ t, sections = 2, ratio }: { t: Template; sections?: number; ratio?: number }) {
+export function TemplateThumb(props: { t: Template; sections?: number; ratio?: number }) {
+  return <ClientOnly fallback={<div className="w-full bg-[#e5e2dc]" style={{ aspectRatio: `1 / ${props.ratio ?? 0.72}` }} />}><TemplateThumbInner {...props} /></ClientOnly>;
+}
+
+function TemplateThumbInner({ t, sections = 2, ratio }: { t: Template; sections?: number; ratio?: number }) {
   const p = useMemo(() => makeProposal({ template: t, settings: DEFAULT_SETTINGS, client: { name: "Alex Morgan", email: "" } }), [t]);
   return <DocThumb proposal={p} sections={sections} ratio={ratio} />;
 }

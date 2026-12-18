@@ -14,17 +14,17 @@ export const FONTS: { key: FontKey; label: string; stack: string | undefined; sa
 export const fontStack = (k?: FontKey) => FONTS.find((f) => f.key === (k ?? "sans"))?.stack;
 
 export const PALETTES: { name: string; accent: string; dark: string; tint: string }[] = [
-  { name: "Harbour", accent: "#2f6fed", dark: "#14171d", tint: "#f3f5f8" },
+  { name: "Forest", accent: "#1f4d3a", dark: "#0f1f19", tint: "#f4f1ea" },
+  { name: "Navy", accent: "#1e3a5f", dark: "#0d1b2a", tint: "#eef1f5" },
+  { name: "Slate", accent: "#334155", dark: "#0f172a", tint: "#f1f3f5" },
+  { name: "Bordeaux", accent: "#6b1d2a", dark: "#1c0e11", tint: "#f6efec" },
+  { name: "Sand", accent: "#8a6a3b", dark: "#1b1712", tint: "#f6f1e7" },
+  { name: "Stone", accent: "#44403c", dark: "#12100e", tint: "#f5f3ef" },
   { name: "Eucalyptus", accent: "#0f766e", dark: "#0f1f1e", tint: "#eef5f3" },
-  { name: "Sunset", accent: "#c2410c", dark: "#241410", tint: "#fbf3ee" },
-  { name: "Heritage", accent: "#7c2d12", dark: "#1c1917", tint: "#f6f2ec" },
-  { name: "Plum", accent: "#7c3aed", dark: "#1a1325", tint: "#f5f1fb" },
-  { name: "Rose", accent: "#be123c", dark: "#220f16", tint: "#fbf0f3" },
-  { name: "Gold", accent: "#a16207", dark: "#17140d", tint: "#f8f4e8" },
-  { name: "Mono", accent: "#111827", dark: "#0b0b0c", tint: "#f4f4f5" },
+  { name: "Ink", accent: "#111827", dark: "#0b0b0c", tint: "#f4f4f5" },
 ];
 
-export const SWATCHES = ["#ffffff", "#f3f5f8", "#14171d", "#1d2330", "#2f6fed", "#0f766e", "#7c3aed", "#c2410c", "#be123c", "#a16207", "#15803d", "#f5e9d6"];
+export const SWATCHES = ["#ffffff", "#f4f1ea", "#0f1f19", "#1d2330", "#1f4d3a", "#1e3a5f", "#6b1d2a", "#8a6a3b", "#44403c", "#0f766e", "#c9b79c", "#e8e4dc"];
 
 /** True when white text reads better on this colour. */
 export function isDark(hex: string): boolean {
@@ -35,7 +35,7 @@ export function isDark(hex: string): boolean {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.4;
 }
 
-export const THEME_DEFAULTS = { dark: "#14171d", tint: "#f3f5f8", radius: 12 };
+export const THEME_DEFAULTS = { dark: "#0f1f19", tint: "#f4f1ea", radius: 6 };
 
 /** CSS variables a proposal sets on its root. */
 export function docVars(b: Brand): CSSProperties {
