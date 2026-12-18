@@ -133,3 +133,11 @@ export const ALERTS = [
   { id: "a2", text: "88 Placeholder Avenue, Paddington: still unsold after 33 days.", when: "Yesterday", tone: "info" },
   { id: "a3", text: "A new listing in Brunswick matches your shortlist filter.", when: "2 days ago", tone: "info" },
 ];
+
+export type Plan = { name: string; who: string; price: string; per?: string; note: string; features: string[]; hot?: boolean };
+export const PLANS: Plan[] = [
+  { name: "Free", who: "For buyers", price: "$0", note: "50 price guide checks a month. Prices on search results don’t count.", features: ["Price guide on every listing", "Suburb median comparison", "Shortlist and alerts"] },
+  { name: "Trueread Pro", who: "For buyers", price: "$9.99", per: "a month", note: "Unlimited price guide checks. Cancel any time.", features: ["Everything in Free", "Unlimited checks", "Price change history"], hot: true },
+  { name: "Agent", who: "For agents", price: "$0", note: "Your own listings, the way buyers see them.", features: ["See your listing as buyers do", "Check your guide against the suburb"] },
+  { name: "Agent Pro", who: "For agents", price: "$29.90", per: "a month", note: "Guide check, the price for the filter, CSV and unlimited alerts.", features: ["Everything in Agent", "CSV export", "Unlimited alerts"] },
+];

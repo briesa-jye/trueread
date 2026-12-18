@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Btn, Container, Faq, Heading, PageHero, Pill, Steps } from "@/components/ui";
 import { Icon } from "@/components/Icons";
 import { PriceGuideCard } from "@/components/visuals";
-import { LISTINGS } from "@/lib/data";
-import { PLANS } from "@/lib/homes";
+import { LISTINGS, PLANS } from "@/lib/data";
 import { CHROME_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,7 +16,7 @@ export default function Property() {
     <>
       <PageHero eyebrow="Trueread Property Intelligence" title={<>See the price guide behind “Contact&nbsp;Agent”.</>} lead="Trueread shows the figure the agent entered on Domain, next to what the ad says, and where every figure came from. Free for 50 price guide checks a month.">
         <Btn href={CHROME_URL}>Add to Chrome, free</Btn>
-        <Btn href="/app/search" variant="ghost">Try it in the dashboard</Btn>
+        <Btn href="/proposals" variant="ghost">Make a proposal</Btn>
         <p className="w-full text-sm text-ink-soft">For Chrome on a computer. Works on domain.com.au, realestate.com.au and allhomes.com.au.</p>
       </PageHero>
 

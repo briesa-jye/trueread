@@ -3,7 +3,7 @@ import { Logo } from "./Icons";
 import { ABN, EMAIL } from "@/lib/site";
 
 const COLS = [
-  { title: "Products", links: [["Property", "/property"], ["Weather", "/weather"], ["Custom", "/custom"], ["Law", "/law"]] },
+  { title: "Products", links: [["Proposals", "/proposals"], ["Property", "/property"], ["Weather", "/weather"], ["Custom", "/custom"], ["Law", "/law"]] },
   { title: "Company", links: [["About Trueread", "/about"], ["Guides", "/guides"], ["Dashboard", "/app"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
 ];
 

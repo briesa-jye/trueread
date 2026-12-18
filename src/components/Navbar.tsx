@@ -7,6 +7,7 @@ import { Icon, Logo } from "./Icons";
 import { setTheme, useTheme } from "./Theme";
 
 const LINKS = [
+  { href: "/proposals", label: "Proposals" },
   { href: "/property", label: "Property" },
   { href: "/weather", label: "Weather" },
   { href: "/custom", label: "Custom" },
@@ -57,7 +58,7 @@ export function Navbar() {
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle className="max-md:hidden" />
           <Link href="/app" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-tint hover:text-ink sm:block">
-            Open dashboard
+            Open Proposals
           </Link>
           <Link href="/property" className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-[#0d0d0e] transition-transform hover:-translate-y-px sm:block">
             Add to Chrome
@@ -75,7 +76,7 @@ export function Navbar() {
       </div>
       {open && (
         <div className="border-t border-line bg-bg px-5 pb-6 pt-3 md:hidden">
-          {[...LINKS, { href: "/app", label: "Open dashboard" }].map((l) => (
+          {[...LINKS, { href: "/app", label: "Open Proposals" }].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-base font-semibold hover:bg-tint">
               {l.label}
             </Link>

@@ -20,8 +20,8 @@ export default function Home() {
               Trueread reads the figures behind decisions that cost money, and shows where each one came from.
             </p>
             <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
-              <Btn href="/property">Add to Chrome, free</Btn>
-              <Btn href="/app" variant="ghost">Open the dashboard <Icon name="arrow" className="h-4 w-4" /></Btn>
+              <Btn href="/app">Build a proposal, free</Btn>
+              <Btn href="/property" variant="ghost">Add Property to Chrome <Icon name="arrow" className="h-4 w-4" /></Btn>
             </div>
           </div>
           <div className="rise rise-3 relative">

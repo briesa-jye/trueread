@@ -4,11 +4,11 @@ export const EMAIL = "matt@trueread.com.au";
 export const ABN = "97 671 329 567";
 export const TAGLINE = "Intelligence to decide with";
 export const DESCRIPTION =
-  "Trueread reads the figures behind decisions that cost money, and shows where each one came from. Weather, property, custom and law intelligence from an independent Australian company.";
+  "Trueread reads the figures behind decisions that cost money, and shows where each one came from. Proposals, property, weather, custom and law intelligence from an independent Australian company.";
 export const CHROME_URL = "https://chromewebstore.google.com/search/trueread";
 
 export type Product = {
-  slug: "property" | "weather" | "custom" | "law";
+  slug: "proposals" | "property" | "weather" | "custom" | "law";
   name: string;
   status: string;
   line: string;
@@ -17,6 +17,14 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    slug: "proposals",
+    name: "Proposals",
+    status: "Free to try",
+    line: "Proposals that win the listing.",
+    body: "Build beautiful digital proposals, CMAs and brochures for real estate agents from templates. Send one link. See when it’s opened, accepted or when your client wants a call.",
+    href: "/proposals",
+  },
   {
     slug: "property",
     name: "Property Intelligence",

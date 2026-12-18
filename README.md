@@ -1,12 +1,12 @@
 # Trueread
 
-Website and dashboard for Trueread, an independent Australian intelligence company (Property, Weather, Custom and Law Intelligence).
+Website and **Proposals** app for Trueread (trueread.com.au).
 
-- **Website**: `/`, `/property`, `/weather`, `/custom`, `/law`, `/guides`, `/about`, `/privacy`, `/terms`
-- **Dashboard**: `/app`. Open, with no sign-in. A browser-only demo on sample data; shortlist, venues and enquiries are kept in `localStorage`.
-- **Design**: follows WHSCOMPLY (grouped sidebar with a collapse button, account menu under your initials, content in a rounded panel, Settings tabs, light and dark themes), with Trueread's sodium orange and mercury blue.
+- `/` marketing site: Proposals, Property, Weather, Custom, Law, guides
+- `/app` Proposals: templates, section library, in-place editor, inventory, team, integrations, notifications
+- `/view#…` the client's view of a shared proposal (the proposal travels inside the link)
 
-Next.js 16, React 19, Tailwind 4.
+Next.js 16, React 19, Tailwind 4. Everything in the app is stored in the browser (`localStorage`, keys prefixed `trueread:`) until accounts are added.
 
 ```bash
 npm install

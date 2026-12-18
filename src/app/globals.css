@@ -140,3 +140,10 @@ select:focus-visible {
   background: var(--bg);
   color: var(--ink);
 }
+
+@media print {
+  [data-no-print] { display: none !important; }
+  html, body { background: #fff !important; }
+  section { break-inside: avoid-page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
