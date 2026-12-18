@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../Icons";
 import { setTheme, useTheme } from "../Theme";
 import { LIBRARY, SAMPLE_PROPERTY, TEMPLATES, makeProposal, makeSection, DEFAULT_SETTINGS, uid, type Template } from "@/lib/proposals/library";
-import { useInventory, useIntegrations, useProposals, useSeen, useSettings, useTeam } from "@/lib/proposals/store";
+import { useInventory, useIntegrations, useMySections, useMyTemplates, useProposals, useSeen, useSettings, useTeam } from "@/lib/proposals/store";
 import type { InventoryItem, Property, Proposal } from "@/lib/proposals/types";
 import { Card, Empty, Field, Select, Tabs, btnGhost, btnPrimary, input } from "../dash";
 import { Pill } from "../ui";
@@ -27,9 +28,41 @@ export function TemplatesView() {
   const cats = ["All", ...new Set(TEMPLATES.map((t) => t.category))];
   const [cat, setCat] = useState("All");
   const [use, setUse] = useState<Template | null>(null);
+  const router = useRouter();
+  const [mine, setMine] = useMyTemplates();
+  const [settings] = useSettings();
+  const { add } = useProposals();
+  const openMine = (t: (typeof mine)[number]) => {
+    const base = makeProposal({ keys: [], settings, property: SAMPLE_PROPERTY, client: { name: "", email: "" } });
+    const sections = JSON.parse(JSON.stringify(t.sections)) as typeof t.sections;
+    sections.forEach((x) => { x.id = uid(); x.blocks.forEach((b) => (b.id = uid())); });
+    const p = { ...base, title: t.name, sections, brand: { ...t.brand } };
+    add(p);
+    router.push(`/app/p/${p.id}`);
+  };
   return (
     <>
       <Head title="Templates" lead="Proven layouts for every kind of proposal. Pick one, add your property and client, and send." />
+      {mine.length > 0 && (
+        <section className="mb-10">
+          <h2 className="mb-4 font-display text-lg font-extrabold">Your templates</h2>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {mine.map((t) => {
+              const p = { ...makeProposal({ keys: [], settings, property: SAMPLE_PROPERTY }), sections: t.sections, brand: t.brand };
+              return (
+                <li key={t.id}>
+                  <button type="button" onClick={() => openMine(t)} className="group block w-full text-left" aria-label={`Use ${t.name}`}>
+                    <div className="overflow-hidden rounded-2xl border border-line shadow-sm transition-all group-hover:-translate-y-1 group-hover:border-accent group-hover:shadow-xl"><DocThumb proposal={p} sections={3} ratio={0.9} /></div>
+                    <p className="mt-3 font-display text-lg font-extrabold">{t.name}</p><p className="text-sm text-ink-soft">{t.sections.length} sections · yours</p>
+                  </button>
+                  <button type="button" onClick={() => { if (confirm(`Delete “${t.name}”?`)) setMine((l) => l.filter((x) => x.id !== t.id)); }} className="mt-1 text-xs font-semibold text-ink-soft underline underline-offset-2 hover:text-red-500">Delete</button>
+                </li>
+              );
+            })}
+          </ul>
+          <h2 className="mb-1 mt-12 font-display text-lg font-extrabold">Trueread templates</h2>
+        </section>
+      )}
       <div className="mb-6 flex flex-wrap gap-2">{cats.map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`h-10 rounded-full border px-4 text-sm font-semibold ${cat === c ? "border-accent bg-accent/20" : "border-line text-ink-soft hover:bg-tint"}`}>{c}</button>)}</div>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {TEMPLATES.filter((t) => cat === "All" || t.category === cat).map((t) => (
@@ -53,10 +86,25 @@ export function SectionsView() {
   const [cat, setCat] = useState("All");
   const [open, setOpen] = useState<string | null>(null);
   const settings = DEFAULT_SETTINGS;
+  const [mine, setMine] = useMySections();
   const demo = useMemo(() => makeProposal({ keys: [], settings, property: SAMPLE_PROPERTY, client: { name: "Alex Morgan", email: "" } }), [settings]);
   return (
     <>
       <Head title="Sections" lead="The building blocks. Add any of these to a proposal from the editor, then change every word." />
+      {mine.length > 0 && (
+        <section className="mb-10">
+          <h2 className="mb-4 font-display text-lg font-extrabold">My sections</h2>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {mine.map((m) => (
+              <li key={m.id}>
+                <div className="overflow-hidden rounded-2xl border border-line shadow-sm"><DocThumb proposal={{ ...demo, sections: [m.section] }} sections={1} ratio={0.62} /></div>
+                <div className="mt-3 flex items-center justify-between"><p className="font-display font-extrabold">{m.name}</p><button type="button" onClick={() => setMine((l) => l.filter((x) => x.id !== m.id))} className="text-xs font-semibold text-ink-soft underline underline-offset-2 hover:text-red-500">Delete</button></div>
+                <p className="text-sm text-ink-soft">Saved from the editor. Add it from “Add a section”.</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="mb-6 flex flex-wrap gap-2">{cats.map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`h-10 rounded-full border px-4 text-sm font-semibold ${cat === c ? "border-accent bg-accent/20" : "border-line text-ink-soft hover:bg-tint"}`}>{c}</button>)}</div>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {LIBRARY.filter((l) => cat === "All" || l.category === cat).map((l) => {

@@ -147,3 +147,7 @@ select:focus-visible {
   section { break-inside: avoid-page; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* proposal documents */
+.doc-head, .doc-head * { font-family: var(--fh, inherit) !important; }
+article[data-doc] button, article[data-doc] input, article[data-doc] textarea { font-family: inherit; }

@@ -206,6 +206,8 @@ export const BLOCK_PALETTE: { type: BlockType; label: string; hint: string }[] =
   { type: "stats", label: "Numbers", hint: "Three or four big figures" },
   { type: "button", label: "Button", hint: "A link" },
   { type: "divider", label: "Divider", hint: "A thin line" },
+  { type: "list", label: "List", hint: "Ticks, bullets or numbers" },
+  { type: "gallery", label: "Gallery", hint: "A grid of photos" },
   { type: "spacer", label: "Space", hint: "Breathing room" },
   { type: "price", label: "Price guide", hint: "From your property" },
   { type: "specs", label: "Property details", hint: "From your property" },
@@ -229,6 +231,8 @@ export function makeBlock(type: BlockType, prop: Property): Block {
     case "stats": return { id, type, items: [{ id: uid(), value: "100", label: "Label" }, { id: uid(), value: "200", label: "Label" }, { id: uid(), value: "300", label: "Label" }] };
     case "button": return { id, type, label: "Call me", href: "tel:0400000000" };
     case "divider": return { id, type };
+    case "list": return { id, type, title: "What’s **included**", mark: "check", columns: 1, items: ["Professional photography", "Floor plan and video", "Premium online listing", "Open home presentation"].map((text) => ({ id: uid(), text })) };
+    case "gallery": return { id, type, columns: 3, ratio: "wide", gap: 12, items: (["house", "interior", "pool"] as const).map((art) => ({ id: uid(), art })) };
     case "spacer": return { id, type, h: 40 };
     case "price": return { id, type, label: "Estimated price guide" };
     case "specs": return { id, type };

@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useStored } from "../store";
 import { DEFAULT_SETTINGS, TEMPLATES, makeProposal, uid, SAMPLE_PROPERTY } from "./library";
-import type { InventoryItem, Member, Property, Proposal, Settings } from "./types";
+import type { SavedSection, SavedTemplate, InventoryItem, Member, Property, Proposal, Settings } from "./types";
 
 /* ---------- seeds ---------- */
 const P = (address: string, suburb: string, postcode: string, over: Partial<Property> = {}): Property => ({ ...SAMPLE_PROPERTY, address, suburb, postcode, ...over });
@@ -74,7 +74,14 @@ export function useProposal(id: string) {
   const past = useRef<string[]>([]);
   const future = useRef<string[]>([]);
   const [depth, setDepth] = useState({ u: 0, r: 0 });
-  const edit = useCallback((fn: (p: Proposal) => Proposal, record = true) => {
+  const last = useRef<{ key: string; at: number } | null>(null);
+  /** `key` joins quick successive edits (a slider drag, typing) into one undo step. */
+  const edit = useCallback((fn: (p: Proposal) => Proposal, record = true, key?: string) => {
+    if (key) {
+      const now = Date.now();
+      if (last.current?.key === key && now - last.current.at < 1500) record = false;
+      last.current = { key, at: now };
+    } else last.current = null;
     update(id, (cur) => {
       if (record) { past.current = [...past.current.slice(-59), JSON.stringify(cur)]; future.current = []; }
       return fn(cur);
@@ -103,6 +110,8 @@ export const useTeam = () => useStored<Member[]>("team-v1", [
   { id: "m2", name: "Sam Ellis", email: "sam@example.com.au", role: "Creator" },
   { id: "m3", name: "Priya Shah", email: "priya@example.com.au", role: "Creator" },
 ]);
+export const useMySections = () => useStored<SavedSection[]>("my-sections-v1", []);
+export const useMyTemplates = () => useStored<SavedTemplate[]>("my-templates-v1", []);
 export const useIntegrations = () => useStored<string[]>("integrations-v1", ["maps"]);
 export const useSeen = () => useStored<string>("notif-seen", "2026-12-10T00:00:00.000Z");
 
